@@ -417,8 +417,10 @@ export function getApprovals(): ApprovalRecord[] {
   );
 }
 
-export function getLedgerSummary(): LedgerSummary {
-  const orders = getLedgerOrders();
+/** Pass already-loaded orders to avoid re-reading the live ledger. */
+export function getLedgerSummary(
+  orders: LedgerOrder[] = getLedgerOrders(),
+): LedgerSummary {
   const totalSpendCents = orders.reduce((s, o) => s + o.totalCents, 0);
   const totalSavingsCents = orders.reduce((s, o) => s + o.savingsCents, 0);
   const totalNaiveCents = totalSpendCents + totalSavingsCents;
