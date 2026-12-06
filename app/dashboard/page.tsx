@@ -18,7 +18,7 @@ export const dynamic = "force-dynamic";
 export default function Dashboard() {
   const orders = getLedgerOrders();
   const approvals = getApprovals();
-  const summary = getLedgerSummary();
+  const summary = getLedgerSummary(orders);
 
   const kpis = [
     {

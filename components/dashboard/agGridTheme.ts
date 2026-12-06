@@ -1,10 +1,32 @@
 // ProcurePilot dashboard — AG Grid setup (client-side).
-// Registers the community modules once and exposes the dark Quartz theme
-// matched to the app's neutral-950 palette. Imported by every grid component.
+// Registers only the community modules the dashboard grids use (instead of
+// AllCommunityModule, to keep the client bundle small) and exposes the dark
+// Quartz theme matched to the app's neutral-950 palette. Imported by every
+// grid component. Add a module here when a grid starts using a new feature.
 
-import { AllCommunityModule, ModuleRegistry, themeQuartz } from "ag-grid-community";
+import {
+  CellStyleModule,
+  ClientSideRowModelModule,
+  CsvExportModule,
+  DateFilterModule,
+  ModuleRegistry,
+  NumberFilterModule,
+  PaginationModule,
+  QuickFilterModule,
+  TextFilterModule,
+  themeQuartz,
+} from "ag-grid-community";
 
-ModuleRegistry.registerModules([AllCommunityModule]);
+ModuleRegistry.registerModules([
+  ClientSideRowModelModule,
+  TextFilterModule,
+  NumberFilterModule,
+  DateFilterModule,
+  QuickFilterModule,
+  PaginationModule,
+  CsvExportModule,
+  CellStyleModule,
+]);
 
 export const dashboardTheme = themeQuartz.withParams(
   {
